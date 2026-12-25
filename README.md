@@ -1,16 +1,24 @@
 # use_isar
 
-A new Flutter project.
+Study project from September 2023: the local database [Isar](https://isar.dev) in Flutter. It creates, reads, updates
+and deletes students and emails, with embedded objects, enums and queries that watch for changes.
 
-## Getting Started
+Not maintained. Written with Flutter 3.7.12. Last checked in December 2026 with Flutter 3.47.5: analysis, test and macOS debug build pass (the app itself was not opened).
+Isar 3 does not work in the browser. Android, iOS, Windows and Linux builds were not tried again.
 
-This project is a starting point for a Flutter application.
+The database is emptied at every start (`clearIsar()` in `lib/main.dart`), because this is a demo.
 
-A few resources to get you started if this is your first Flutter project:
+## Run
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```sh
+flutter pub get
+flutter run -d macos
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Test
+
+```sh
+flutter test
+```
+
+After a change in `lib/data/database/models/school.dart`: `dart run build_runner build`.
